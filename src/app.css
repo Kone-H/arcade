@@ -25,6 +25,11 @@
 	--color-nav-text: #ffffff;
 	--color-nav-current: greenyellow;
 
+    --color-cell: whitesmoke;
+	--color-blocked: gray;
+	--color-correct: lightgreen;
+	--color-wrong: pink;
+
 	--radius: 10px;
 	--font-body: Arial, sans-serif;
 }
