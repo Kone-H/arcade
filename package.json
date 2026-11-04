@@ -29,5 +29,8 @@
 	"imports": {
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
+	},
+	"dependencies": {
+		"@kone_h/arcade-core": "^1.0.0"
 	}
 }
