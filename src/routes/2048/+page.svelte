@@ -1,6 +1,14 @@
 <script>
 	import { hasMoves, hasWon } from '@kone_h/arcade-core';
-	import { game, newGame, play, continueAfterWin } from '#lib/game/game.svelte.js';
+	import {
+		game,
+		newGame,
+		play,
+		continueAfterWin,
+		saveGame,
+		loadGame
+	} from '#lib/game/game.svelte.js';
+		
 	import { boardFromTiles } from '#lib/game/tiles.js';
 	import Board from '#lib/components/game2048/Board.svelte';
 	import ScorePanel from '#lib/components/game2048/ScorePanel.svelte';
@@ -8,7 +16,14 @@
 	import GameOverlay from '#lib/components/game2048/GameOverlay.svelte';
 	import ArrowPad from '#lib/components/game2048/ArrowPad.svelte';
 
-	if (game.tiles.length === 0) newGame();
+	// restore the last game from localStorage, or start a new one
+	if (game.tiles.length === 0 && !loadGame()) newGame();
+
+	// writing to storage is a side effect, so $effect is the right tool here;
+	// it re-runs whenever any part of `game` changes
+	$effect(() => {
+		saveGame();
+	});
 
 	let board = $derived(boardFromTiles(game.tiles));
 	let won = $derived(hasWon(board));
