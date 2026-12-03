@@ -24,6 +24,8 @@
 	--color-nav-bg: #333333;
 	--color-nav-text: #ffffff;
 	--color-nav-current: greenyellow;
+	/* form errors: 7.6:1 on white */
+	--color-error: #b00020;
 
     --color-cell: whitesmoke;
 	--color-blocked: gray;

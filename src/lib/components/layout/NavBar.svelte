@@ -22,9 +22,23 @@
 			</li>
 		{/each}
 	</ul>
-	{#if user}
-		<p class="user">Logged in as <strong>{user.username}</strong></p>
-	{/if}
+
+	<div class="account">
+		{#if user}
+			<p>Logged in as <strong>{user.username}</strong></p>
+			<!-- logging out changes data, so it is a POST form, never a link -->
+			<form method="POST" action={resolve('/logout')}>
+				<button type="submit">Log out</button>
+			</form>
+		{:else}
+			<a href={resolve('/login')} aria-current={page.route.id === '/login' ? 'page' : undefined}>
+				Log in
+			</a>
+			<a href={resolve('/register')} aria-current={page.route.id === '/register' ? 'page' : undefined}>
+				Register
+			</a>
+		{/if}
+	</div>
 </nav>
 
 <style>
@@ -41,10 +55,6 @@
 
 	p {
 		margin: var(--space-2) var(--space-3) 0;
-	}
-
-	.user {
-		margin: 0 var(--space-3) var(--space-2);
 	}
 
 	ul {
@@ -66,7 +76,35 @@
 		color: var(--color-nav-current);
 	}
 
-	a:focus-visible {
+	a:focus-visible,
+	button:focus-visible {
 		outline-color: var(--color-nav-current);
+	}
+
+	.account {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-5);
+		padding: 0 var(--space-3) var(--space-2);
+		border-top: 1px solid var(--color-nav-text);
+	}
+
+	.account p {
+		margin: var(--space-2) 0 0;
+	}
+
+	form {
+		margin: var(--space-2) 0 0;
+	}
+
+	button {
+		padding: var(--space-2) var(--space-3);
+		font: inherit;
+		background-color: transparent;
+		color: var(--color-nav-text);
+		border: 2px solid var(--color-nav-text);
+		border-radius: var(--radius);
+		cursor: pointer;
 	}
 </style>

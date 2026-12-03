@@ -11,6 +11,7 @@
 		{ id: '/', label: 'Welcome Page' },
 		{ id: '/crossword', label: 'Puzzle Game' },
 		{ id: '/2048', label: '2048' },
+		{ id: '/games/battleship', label: 'Battleship' },
 		{ id: '/about', label: 'About Me' },
 		{ id: '/contact', label: 'Contact Me' }
 	];
