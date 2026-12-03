@@ -3,8 +3,8 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import NavBar from '#lib/components/layout/NavBar.svelte';
 
-	/** @type {{children: import('svelte').Snippet}} */
-	let { children } = $props();
+	/** @type {{ data: import('./$types').LayoutData, children: import('svelte').Snippet }} */
+	let { data, children } = $props();
 
 	/** @type {{ id: import('$app/types').RouteId, label: string }[]} */
 	const links = [
@@ -20,7 +20,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<NavBar {links} />
+<NavBar {links} user={data.user} />
 
 <main>
 	{@render children()}

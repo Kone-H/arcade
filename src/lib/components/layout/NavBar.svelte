@@ -2,8 +2,13 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 
-	/** @type {{ links: { id: import('$app/types').RouteId, label: string }[] }} */
-	let { links } = $props();
+	/**
+	 * @type {{
+	 *   links: { id: import('$app/types').RouteId, label: string }[],
+	 *   user: { username: string } | null
+	 * }}
+	 */
+	let { links, user } = $props();
 </script>
 
 <nav class="navBar">
@@ -17,6 +22,9 @@
 			</li>
 		{/each}
 	</ul>
+	{#if user}
+		<p class="user">Logged in as <strong>{user.username}</strong></p>
+	{/if}
 </nav>
 
 <style>
@@ -33,6 +41,10 @@
 
 	p {
 		margin: var(--space-2) var(--space-3) 0;
+	}
+
+	.user {
+		margin: 0 var(--space-3) var(--space-2);
 	}
 
 	ul {

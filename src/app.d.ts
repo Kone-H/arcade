@@ -3,7 +3,10 @@
 declare global {
 	namespace App {
 		// interface Error {}
-		// interface Locals {}
+		interface Locals {
+			/** The logged-in user from GET /api/auth/me, or null when logged out. */
+			user: { id: string; username: string; email: string } | null;
+		}
 		// interface PageData {}
 		// interface PageState {}
 		// interface Platform {}
