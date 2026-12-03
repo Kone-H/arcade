@@ -1,7 +1,7 @@
 <script>
 	import { BOARD_SIZE, isValidShot } from '@kone_h/arcade-core';
 	import Cell from './Cell.svelte';
-	import { shipName, squareName } from '#lib/battleship/labels.js';
+	import { squareName } from '#lib/battleship/labels.js';
 
 	/**
 	 * One 10x10 board. The same component draws all three cases:
@@ -93,14 +93,6 @@
 	{#if note}
 		<p class="note">{note}</p>
 	{/if}
-	<p class="sunk-list">
-		Ships sunk:
-		{#if sunk.length === 0}
-			none yet
-		{:else}
-			{sunk.map((ship) => `${shipName(ship.type)} (${ship.length})`).join(', ')}
-		{/if}
-	</p>
 </section>
 
 <style>
@@ -134,10 +126,5 @@
 	.note {
 		font-weight: bold;
 		color: var(--banner-lose);
-	}
-
-	.sunk-list {
-		margin: var(--space-2) 0 0;
-		font-size: var(--text-sm);
 	}
 </style>

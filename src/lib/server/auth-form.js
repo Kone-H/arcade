@@ -1,5 +1,5 @@
 import { fail } from '@sveltejs/kit';
-import { API_DOWN, apiFetch } from '#lib/server/api.js';
+import { API_URL } from '#lib/server/api.js';
 
 /**
  * Reads the email and password fields from a submitted form.
@@ -21,17 +21,17 @@ export async function readCredentials(request) {
  * @param {string} password
  */
 export async function logIn(fetch, email, password) {
-	let result;
-	try {
-		result = await apiFetch(fetch, '/api/auth/login', { method: 'POST', body: { email, password } });
-	} catch {
-		return { failure: fail(503, { error: API_DOWN, email }) };
+	const res = await fetch(API_URL + '/api/auth/login', {
+		method: 'POST',
+		headers: { 'content-type': 'application/json' },
+		body: JSON.stringify({ email, password })
+	});
+	const data = await res.json();
+	if (res.status === 200) {
+		return { sessionId: /** @type {string} */ (data.sessionId) };
 	}
-	if (result.status === 200) {
-		return { sessionId: /** @type {string} */ (result.data.sessionId) };
-	}
-	if (result.status === 401) {
+	if (res.status === 401) {
 		return { failure: fail(401, { error: 'Invalid email or password', email }) };
 	}
-	return { failure: fail(result.status, { error: result.data?.error ?? 'Something went wrong', email }) };
+	return { failure: fail(res.status, { error: data.error, email }) };
 }
