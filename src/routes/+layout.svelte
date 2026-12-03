@@ -6,7 +6,7 @@
 	/** @type {{ data: import('./$types').LayoutData, children: import('svelte').Snippet }} */
 	let { data, children } = $props();
 
-	/** @type {{ id: import('$app/types').RouteId, label: string }[]} */
+	/** @type {{ id: Exclude<import('$app/types').RouteId, '/games/battleship/[id]'>, label: string }[]} */
 	const links = [
 		{ id: '/', label: 'Welcome Page' },
 		{ id: '/crossword', label: 'Puzzle Game' },

@@ -4,7 +4,7 @@
 
 	/**
 	 * @type {{
-	 *   links: { id: import('$app/types').RouteId, label: string }[],
+	 *   links: { id: Exclude<import('$app/types').RouteId, '/games/battleship/[id]'>, label: string }[],
 	 *   user: { username: string } | null
 	 * }}
 	 */

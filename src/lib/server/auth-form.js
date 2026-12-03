@@ -1,8 +1,5 @@
 import { fail } from '@sveltejs/kit';
-import { apiFetch } from '#lib/server/api.js';
-
-/** Shown when the API cannot be reached, for example while a free Render service wakes up. */
-export const API_DOWN = 'The server is not responding right now. Wait a moment and try again.';
+import { API_DOWN, apiFetch } from '#lib/server/api.js';
 
 /**
  * Reads the email and password fields from a submitted form.

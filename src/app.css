@@ -53,6 +53,21 @@
 	--board-bg: #c2b1a3;
 	--board-cell: #ddd0c6;
 
+	/* Battleship cells: each icon is at least 4.5:1 on its own background (see Project3 contrast table) */
+	--cell-water: #e8f1fa;
+	--cell-line: #4d6175;
+	--cell-miss: #1e3a5f;
+	--cell-ship: #3f4f5f;
+	--cell-hit-bg: #ffe1de;
+	--cell-hit: #a1001c;
+	--cell-sunk-bg: #5c0a14;
+	--cell-sunk: #ffffff;
+	--cell-target: #fff1a8;
+	--banner-win-bg: #e3f6e7;
+	--banner-win: #0b5d1e;
+	--banner-lose-bg: #fde7ea;
+	--banner-lose: #7a0016;
+
 	--radius: 10px;
 	--font-body: Arial, sans-serif;
 }
@@ -88,4 +103,16 @@ h1 {
 :focus-visible {
 	outline: 3px solid var(--color-focus);
 	outline-offset: 3px;
+}
+/* text for screen readers only, e.g. which game a Join button belongs to */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
 }
